@@ -101,6 +101,8 @@ Two design notes for local models: on multi-part asks, heavy-thinking models can
 
 *Kernel from PyPI instead of a system install: `uvx --with passagemath-macaulay2 macaulay2-mcp` — official installs take precedence when present ([details](docs/installation.md#passagemath-macaulay2-wheels-a-fully-pip-sourced-stack)).*
 
+*macaulay2-mcp is also an optional package in the [passagemath](https://github.com/passagemath/passagemath) build system ([spkg](https://github.com/passagemath/passagemath/tree/passagemath-10.8.x/build/pkgs/macaulay2_mcp), merged 2026-11-02) — their packaging installs this server from PyPI alongside the Macaulay2 kernel.*
+
 **Add it to your AI client (harness):**
 
 * **Claude Code**
