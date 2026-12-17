@@ -273,3 +273,25 @@ def test_wheel_libs_env(tmp_path):
     isolated = tmp_path / "isolated"
     (isolated / "sage_wheels" / "bin").mkdir(parents=True)
     assert config._wheel_libs_env(str(isolated / "sage_wheels" / "bin" / "M2")) is None
+
+
+def test_companion_skill_detection(tmp_path):
+    from pathlib import Path
+
+    from macaulay2_mcp import config
+    assert config.companion_skill_detected([tmp_path]) is False
+    (tmp_path / "macaulay2").mkdir()
+    # a bare directory is not proof of the skill: SKILL.md is required
+    assert config.companion_skill_detected([tmp_path]) is False
+    (tmp_path / "macaulay2" / "SKILL.md").write_text("---\nname: macaulay2\n---\n")
+    assert config.companion_skill_detected([tmp_path]) is True
+    # unreadable roots must not raise (best-effort probe)
+    assert config.companion_skill_detected([tmp_path / "nope", tmp_path]) is True
+
+
+def test_companion_skill_roots_shape():
+    from pathlib import Path
+
+    from macaulay2_mcp import config
+    roots = config.companion_skill_roots()
+    assert len(roots) == 6 and all(isinstance(r, Path) for r in roots)

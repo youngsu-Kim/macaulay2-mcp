@@ -141,6 +141,39 @@ def discover_binary() -> str:
     )
 
 
+COMPANION_SKILL_ID = "macaulay2"
+
+
+def companion_skill_roots() -> list[Path]:
+    """Skill install locations checked for the companion skill: the Claude Code /
+    opencode compatibility directories (global) plus the same three relative to
+    the current working directory (project-scoped installs)."""
+    home = Path.home()
+    cwd = Path.cwd()
+    return [
+        home / ".claude" / "skills",
+        home / ".agents" / "skills",
+        home / ".config" / "opencode" / "skills",
+        cwd / ".claude" / "skills",
+        cwd / ".agents" / "skills",
+        cwd / ".opencode" / "skills",
+    ]
+
+
+def companion_skill_detected(roots: list[Path] | None = None) -> bool:
+    """Best-effort probe for the macaulay2-skills companion skill. A false
+    negative only costs one optional NOTE(skill) hint per session; a file named
+    SKILL.md inside a macaulay2 directory is required, an empty dir is not
+    proof of the skill."""
+    for root in companion_skill_roots() if roots is None else roots:
+        try:
+            if (root / COMPANION_SKILL_ID / "SKILL.md").is_file():
+                return True
+        except OSError:
+            continue
+    return False
+
+
 def provenance_label(binary: str) -> str:
     """Human-readable source of an M2 binary (for transparency notes)."""
     if "sage_wheels" in binary:

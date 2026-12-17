@@ -45,6 +45,15 @@ def run_selftest() -> int:
 
     print(f"[OK] kernel source: {provenance_label(config.binary)}")
 
+    from .config import companion_skill_detected
+
+    if companion_skill_detected():
+        print("[OK] companion skill: macaulay2 skill detected")
+    else:
+        print("[..] companion skill: not detected — optional: "
+              "npx skills add youngsu-Kim/macaulay2-skills "
+              "(undo: delete the skill folder)")
+
     from .kernel import M2Session
 
     session = M2Session(config)
