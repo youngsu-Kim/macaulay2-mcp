@@ -276,8 +276,6 @@ def test_wheel_libs_env(tmp_path):
 
 
 def test_companion_skill_detection(tmp_path):
-    from pathlib import Path
-
     from macaulay2_mcp import config
     assert config.companion_skill_detected([tmp_path]) is False
     (tmp_path / "macaulay2").mkdir()
